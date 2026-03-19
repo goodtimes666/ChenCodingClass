@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 
+''' 7-Day CNY to EUR Exchange Rate Trend Chart '''
+
 # 获取欧洲央行历史汇率数据（过去90天）
 url = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml'
 response = requests.get(url)
