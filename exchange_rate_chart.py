@@ -1,6 +1,7 @@
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 
@@ -36,14 +37,20 @@ end_date = datetime.now().date()
 start_date = end_date - timedelta(days=6)
 df_recent = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
 
-# 绘制图表
-plt.figure(figsize=(10, 6))
-plt.plot(df_recent['date'], df_recent['CNY_EUR'], marker='o')
-plt.title('7-Day CNY to EUR Exchange Rate Trend Chart')
-plt.xlabel('Date')
-plt.ylabel('CNY/EUR')
-plt.grid(True)
-plt.xticks(rotation=45)
+# 使用Seaborn绘制科研风格图表
+sns.set_style("whitegrid")
+sns.set_context("paper", font_scale=1.5, rc={"lines.linewidth": 2.5})
+plt.rcParams['font.family'] = 'serif'
+plt.rcParams['font.serif'] = ['Times New Roman']
+plt.figure(figsize=(12, 8))
+ax = sns.lineplot(x='date', y='CNY_EUR', data=df_recent, marker='o', linewidth=3, markersize=10, color='darkblue', markerfacecolor='red', markeredgecolor='black', markeredgewidth=1)
+ax.fill_between(df_recent['date'], df_recent['CNY_EUR'], alpha=0.3, color='lightblue')
+plt.title('7-Day CNY to EUR Exchange Rate Trend Chart', fontsize=18, fontweight='bold', pad=20)
+plt.xlabel('Date', fontsize=16, labelpad=10)
+plt.ylabel('CNY/EUR', fontsize=16, labelpad=10)
+plt.xticks(rotation=45, fontsize=12)
+plt.yticks(fontsize=12)
+plt.grid(True, which='both', linestyle='--', linewidth=0.5, alpha=0.7)
 plt.tight_layout()
-plt.savefig('exchange_rate_chart.png')
+plt.savefig('exchange_rate_chart.png', dpi=300, bbox_inches='tight')
 # plt.show()  # 移除以避免在终端中显示
